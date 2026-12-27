@@ -1,0 +1,83 @@
+﻿# Chủ đề 5 — Boustrophedon decomposition & CCPP như bài toán GTSP
+
+Bài tập lớn môn **Giải thuật Nâng cao (Advanced Algorithms)** — Nhóm II (Complete Coverage Path Planning).
+
+Pipeline hoàn chỉnh, lõi thuật toán **tự cài đặt** bằng Python 3.10+:
+phân rã boustrophedon đa giác có lỗ → sinh đường phủ mỗi tế bào (nhiều hướng quét) →
+mô hình **GTSP / E-GTSP** (tối ưu đồng thời thứ tự tế bào và hướng quét) → quy dẫn **Noon–Bean** sang ATSP →
+bộ giải (DP chính xác, heuristic NN + local search, baseline TSP, metaheuristic LNS/ACO) → đo metric chuẩn.
+
+## 1. Cấu trúc repo
+
+```
+src/bccpp/          # thư viện lõi (tự cài, không dùng shapely/cgal)
+  geometry.py       #   đa giác có lỗ, diện tích, point-in-polygon, convex hull, rotating calipers, giao tuyến quét
+  generator.py      #   sinh đa giác có lỗ ngẫu nhiên (seed cố định) + bộ benchmark/scaling
+  decomposition.py  #   boustrophedon cell decomposition (sweep-line, active edges)
+  coverage.py       #   sinh đường phủ lawnmower theo hướng quét, entry/exit/turns
+  tsp.py            #   TSP: greedy NN + 2-opt, Held–Karp chính xác
+  gtsp.py           #   GTSP: mô hình W, Noon–Bean -> ATSP, DP chính xác, heuristic, LNS, ACO
+  metrics.py        #   coverage/overlap rasterize, độ dài polyline
+  pipeline.py       #   ghép pipeline: baseline TSP, GTSP, đo metric
+  stats.py          #   Wilcoxon signed-rank, Mann–Whitney U, CI95, median/IQR (tự cài)
+tests/              # 30 unit test cho các thành phần lõi
+scripts/
+  run_experiments.py  # chạy toàn bộ thí nghiệm -> results/*.csv
+  make_figures.py     # sinh biểu đồ -> results/figures/*.png
+  build_report.py     # dựng report/report.html -> report/BaoCao_ChuDe5_Boustrophedon_GTSP.pdf
+results/            # CSV kết quả, 8 biểu đồ PNG, profiling.txt
+report/             # báo cáo PDF + HTML
+docs/               # VIDEO_SCRIPT.md (kịch bản 20–25'), PHAN_CONG_DONG_GOP.md (phụ lục phân công & khai báo AI)
+requirements.txt, config.yaml
+```
+
+## 2. Cài đặt & tái lập
+
+Yêu cầu: Python 3.10+ (đã kiểm trên 3.13). Chỉ cần thư viện tiện ích, **không** cần thư viện hình học ngoài.
+
+```bash
+pip install -r requirements.txt
+
+python -m pytest tests -q                 # 30 unit test
+python scripts/run_experiments.py         # sinh results/*.csv (hoặc: exp1 exp4 ... để chạy lẻ)
+python scripts/make_figures.py            # sinh results/figures/*.png
+python scripts/build_report.py            # sinh report/BaoCao_ChuDe5_Boustrophedon_GTSP.pdf (cần Chrome/Edge)
+```
+
+> `build_report.py` in PDF bằng Chrome/Edge headless nên không cần LaTeX. Nếu không có trình duyệt,
+> mở `report/report.html` và in thủ công.
+
+## 3. Kết quả chính (30 đa giác có lỗ, seed cố định, swath = 8)
+
+| Phương pháp | Độ dài (median) | Số lần quay (median) | Coverage | Overlap |
+|---|---|---|---|---|
+| TSP-fixed (baseline) | 5236 | 37.5 | 99.76% | 32.8% |
+| TSP + chọn hướng | 4940 | 52.5 | 99.82% | 28.5% |
+| **GTSP (đề xuất)** | **4800** | 50.0 | 99.79% | 25.6% |
+
+- GTSP giảm **9.6%** độ dài so với TSP-fixed (Wilcoxon p < 1e-5, thắng 30/30).
+- Bộ giải heuristic đạt optimality gap trung bình **0.005%** so với DP chính xác (instance nhỏ ≤ 8 tế bào).
+- Noon–Bean (GTSP→ATSP) trùng khớp tuyệt đối với DP GTSP chính xác (`results/exp8_noonbean.csv`).
+- Scaling: thời gian phân rã ~ n^1.09 (≈ O(n log n)); giải GTSP heuristic ~ m^3.
+- Kết quả chi tiết + biểu đồ: `results/`, phân tích trong `report/BaoCao_ChuDe5_Boustrophedon_GTSP.pdf`.
+
+## 4. Thí nghiệm (`scripts/run_experiments.py`)
+
+| Mã | Nội dung | File kết quả |
+|---|---|---|
+| exp1 | So sánh TSP-fixed / TSP-reopt / GTSP-heuristic + Wilcoxon | `exp1_methods.csv`, `exp1_summary.csv`, `exp1_tests.csv` |
+| exp2 | Scaling (thời gian phân rã theo n, giải theo số tế bào) | `exp2_scaling.csv`, `exp2_fits.csv` |
+| exp3 | Ablation: chế độ hướng quét, độ nhạy swath, 2-opt | `exp3_*.csv` |
+| exp4 | Optimality gap: GTSP heuristic/TSP so với DP chính xác | `exp4_gap.csv` |
+| exp5 | Metaheuristic LNS vs ACO (30 lần chạy) | `exp5_summary.csv`, `exp5_metaheuristic_runs.csv` |
+| exp6 | Profiling thời gian các thành phần | `exp6_profiling.csv`, `profiling.txt` |
+| exp7 | Số tế bào theo số lỗ/đỉnh | `exp7_cells.csv` |
+| exp8 | Kiểm chứng Noon–Bean vs DP | `exp8_noonbean.csv` |
+
+## 5. Ghi chú về liêm chính học thuật & công cụ AI
+
+- Lõi thuật toán (phân rã, sinh đường, GTSP/ATSP, TSP, metric) **tự cài**; thư viện ngoài (numpy/matplotlib/pytest/
+  ortools) chỉ dùng cho mảng, biểu đồ, kiểm thử, thử nghiệm ILP — không dùng cho lõi.
+- Mã tham chiếu (không dùng trực tiếp): `ethz-asl/polygon_coverage_planning`, và các paper trong báo cáo.
+- Khai báo sử dụng AI: xem `docs/PHAN_CONG_DONG_GOP.md` mục B và Phụ lục B của báo cáo.
+- Phân công, % đóng góp, kịch bản video: `docs/PHAN_CONG_DONG_GOP.md`, `docs/VIDEO_SCRIPT.md`.
