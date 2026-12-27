@@ -35,13 +35,15 @@ tests/              # 30 unit test cho các thành phần lõi
 scripts/
   run_experiments.py  # chạy toàn bộ thí nghiệm -> results/*.csv
   make_figures.py     # sinh biểu đồ -> results/figures/*.png
-  build_report.py     # dựng report/report.html -> report/BaoCao_ChuDe5_Boustrophedon_GTSP.pdf
+  build_report.py     # dựng bản xem trước report/report.html -> report/BaoCao_ChuDe5_Boustrophedon_GTSP.pdf (báo cáo chính thức soạn trên Overleaf)
 results/            # CSV kết quả, 8 biểu đồ PNG, profiling.txt
 config.yaml         # cấu hình thí nghiệm (swath, seed, số lần chạy, ...)
 requirements.txt
 ```
 
-> Thư mục `report/` được `scripts/build_report.py` sinh ra khi chạy (chưa có sẵn trong repo).
+> Báo cáo chính thức được soạn bằng Overleaf (LaTeX), xuất ra `BaoCao_ChuDe5_Boustrophedon_GTSP.pdf`.
+> `scripts/build_report.py` chỉ là công cụ phụ trợ để dựng bản xem trước HTML/PDF từ kết quả
+> (thư mục `report/` do script sinh ra khi chạy, chưa có sẵn trong repo).
 
 ## 2. Cài đặt & tái lập
 
@@ -110,9 +112,9 @@ Quy chuẩn thực nghiệm (mục 3.3): cố định seed, tách tập chỉnh 
 
 | Sản phẩm | Trạng thái | Ghi chú |
 |---|---|---|
-| Báo cáo PDF | Sinh bằng `python scripts/build_report.py` | `report/BaoCao_ChuDe5_Boustrophedon_GTSP.pdf` |
+| Báo cáo PDF | Soạn bằng Overleaf (LaTeX) | `BaoCao_ChuDe5_Boustrophedon_GTSP.pdf` |
 | Video thuyết trình 20–25 phút | (ghi link / tên file khi hoàn tất) | Mỗi thành viên ≥ 4 phút, có tên người trình bày trên màn hình |
-| Mã nguồn (Git repo) + README | Repo này | Trưởng nhóm nộp qua LMS ≥ 2 ngày trước thi |
+| Mã nguồn (Git repo) + README | Repo này | Nộp qua LMS |
 
 ## 7. Liêm chính học thuật, nguồn tham khảo & khai báo AI
 
