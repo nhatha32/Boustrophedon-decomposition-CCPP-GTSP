@@ -1,0 +1,4 @@
+case,n_outer,n_holes,cells,t_decomp_ms,t_option_ms,t_solve_ms,t_metrics_ms,t_total_ms
+small,16,1,4,0.228,2.38,0.652,5.693,8.953
+medium,32,2,9,0.511,4.429,7.836,6.41,19.186
+large,64,3,28,1.303,9.012,1027.001,19.52,1056.836
