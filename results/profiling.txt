@@ -1,0 +1,28 @@
+         290620 function calls in 0.138 seconds
+
+   Ordered by: cumulative time
+   List reduced from 111 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    0.138    0.138 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/pipeline.py:214(decompose_and_solve)
+        1    0.000    0.000    0.119    0.119 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/pipeline.py:174(gtsp_solve)
+        1    0.000    0.000    0.101    0.101 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/gtsp.py:394(gtsp_heuristic)
+       16    0.014    0.001    0.099    0.006 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/gtsp.py:341(_local_search)
+    14368    0.012    0.000    0.071    0.000 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/gtsp.py:74(cycle_cost)
+    14369    0.026    0.000    0.058    0.000 {built-in method builtins.sum}
+   201152    0.031    0.000    0.031    0.000 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/gtsp.py:76(<genexpr>)
+        1    0.000    0.000    0.015    0.015 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/coverage.py:253(generate_all_options)
+       13    0.000    0.000    0.015    0.001 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/coverage.py:204(generate_options)
+       46    0.000    0.000    0.014    0.000 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/gtsp.py:336(_best_reopt)
+       46    0.011    0.000    0.014    0.000 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/gtsp.py:287(reopt_options)
+        1    0.000    0.000    0.012    0.012 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/pipeline.py:110(compute_metrics)
+        1    0.004    0.004    0.012    0.012 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/metrics.py:53(rasterize_coverage)
+       56    0.000    0.000    0.011    0.000 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/coverage.py:145(make_option)
+       56    0.002    0.000    0.010    0.000 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/coverage.py:103(lawnmower_single_direction)
+      438    0.002    0.000    0.006    0.000 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/coverage.py:69(_horizontal_intervals)
+        1    0.001    0.001    0.006    0.006 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/decomposition.py:132(boustrophedon_decompose)
+      493    0.003    0.000    0.005    0.000 /home/nhat_ha/advance-algorithm/Boustrophedon-decomposition-CCPP-GTSP/src/bccpp/geometry.py:158(vertical_intervals)
+      143    0.001    0.000    0.005    0.000 /usr/lib/python3/dist-packages/numpy/lib/function_base.py:5011(meshgrid)
+      143    0.000    0.000    0.003    0.000 /usr/lib/python3/dist-packages/numpy/lib/stride_tricks.py:480(broadcast_arrays)
+
+
